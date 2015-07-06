@@ -1,1 +1,1 @@
-@ 2015 [gefangshuai](http://wincn.net)  如有任何问题，请在issue中进行提问！
+@ 2015 [gefangshuai](http://wincn.net)  如有任何问题，请在issues中进行提问！
