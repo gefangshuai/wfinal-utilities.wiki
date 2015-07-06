@@ -4,15 +4,7 @@ MenuMapperPlugin使用说明
 即通过全局拦截器将请求进行拦截，获取当前请求的action中的`@Menu`注解指定的菜单，并将其通过`request attribute`的方式传入到前台视图，在页面中与其进行比对，使得当前菜单高亮显示。
 
 # 项目配置
-MenuMapperPlugin是基于`wfinal-core`插件，所以首先需要在项目中引入：
-```xml
-<dependency>
-    <groupId>io.github.gefangshuai</groupId>
-    <artifactId>wfinal-core</artifactId>
-    <version>2.0.0</version>
-</dependency>
-```
-然后在项目自定义config中添加插件
+在项目自定义config中添加插件
 ```java
 @Override
 public void configPlugin(Plugins me) {
