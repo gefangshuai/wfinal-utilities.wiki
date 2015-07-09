@@ -30,9 +30,10 @@
 * 首先获得`key`参数，**如果key没填则默认为`""`**，这么做的目的是防止出现`%null%`而导致查询有误。
 * 然后对`QueryMap`进行封装
 ```java
-QueryParam queryParam = new QueryParam("name", Operator.LK, QueryUtils.getLikeValue(key));
+QueryParam queryParam = new QueryParam("title", Operator.LK, QueryUtils.getLikeValue(key));
 QueryMap queryMap = new QueryMap(queryParam).or("author", Operator.LK, QueryUtils.getLikeValue(key));
 ```
+**`QueryUtils`是一个为了方便查询的工具类**
 * 然后对`PageRequest`进行封装
 ```java
 // 这里的page是页面传来的当前第几页信息，从1开始
@@ -40,7 +41,7 @@ PageRequest pageRequest = new PageRequest(getParaToInt("page", 1), 5);
 ```
 * 最后进行查询
 ```java
-Page<Book> bookPage = Book.dao.pageRecord(pageRequest, queryMap, new Sort("name", Direction.ASC));
+Page<Book> bookPage = Book.dao.pageRecord(pageRequest, queryMap, new Sort("title", Direction.ASC));
 ```
 
 **搞定！**
