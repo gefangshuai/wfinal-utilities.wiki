@@ -21,7 +21,7 @@
 <dependency>
     <groupId>io.github.gefangshuai.wfinal</groupId>
     <artifactId>wfinal-base</artifactId>
-    <version>2.1.0</version>
+    <version>2.1.1</version>
 </dependency>
 ```
 ## 2. MenuMapperPlugin依赖
@@ -30,6 +30,6 @@
 <dependency>
     <groupId>io.github.gefangshuai.wfinal</groupId>
     <artifactId>wfinal-plugin-menumapper</artifactId>
-    <version>2.1.0</version>
+    <version>2.1.1</version>
 </dependency>
 ```
