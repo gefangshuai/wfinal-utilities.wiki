@@ -25,11 +25,28 @@
 </dependency>
 ```
 ## 2. MenuMapperPlugin依赖
-开启MenuMapper Plugin功能（插件已依赖`wfinal-base`，不需要再单独依赖）！
+开启MenuMapper Plugin功能（插件已依赖`wfinal-base`，不需要再单独依赖！）
 ```xml
 <dependency>
     <groupId>io.github.gefangshuai.wfinal</groupId>
     <artifactId>wfinal-plugin-menumapper</artifactId>
+    <version>2.1.1</version>
+</dependency>
+```
+## 3. 开启WModel功能（已依赖`wfinal-base`，不需要再单独依赖！）
+```xml
+<dependency>
+    <groupId>io.github.gefangshuai.wfinal</groupId>
+    <artifactId>wfinal-model</artifactId>
+    <version>2.1.1</version>
+</dependency>
+```
+
+## 4. 开启Flash功能（已依赖`wfinal-base`，不需要再单独依赖！）
+```xml
+<dependency>
+    <groupId>io.github.gefangshuai.wfinal</groupId>
+    <artifactId>wfinal-flash</artifactId>
     <version>2.1.1</version>
 </dependency>
 ```
