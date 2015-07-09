@@ -45,3 +45,9 @@ Page<Book> bookPage = Book.dao.pageRecord(pageRequest, queryMap, new Sort("title
 ```
 
 **搞定！**
+
+# 继续延伸
+* **[QueryParam](https://github.com/gefangshuai/wfinal-utilities/wiki/WModel%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E-QueryParam)**
+* **[QueryMap](https://github.com/gefangshuai/wfinal-utilities/wiki/WModel%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E-QueryMap)**
+* **[Sort](https://github.com/gefangshuai/wfinal-utilities/wiki/WModel%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E-Sort)**
+* **[PageRequest](https://github.com/gefangshuai/wfinal-utilities/wiki/WModel%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E-PageRequest)**
