@@ -11,8 +11,13 @@
 
 # 更新说明
 ### 2.1.2 update
-- 扩展FlashMessageUtils方法，将redirect功能继承到FlashMessageUtils中。
-虽然这个改进看似简单，却能将原来的两行代码缩少为一行！（掌声~~ -_-！）
+#### 扩展FlashMessageUtils方法，将redirect功能继承到FlashMessageUtils中。
+
+虽然这个改进看似简单，却能将原来的两行代码缩少为一行！（掌声~~ -_-！），使用放法：
+```java
+FlashMessageUtils.redirectSuccessMessage(this, "/signin", "退出成功！");
+```
+其他方法可以直接查看源码即可。
 
 # 使用方法
 首先在pom文件中添加[仓库信息](https://github.com/gefangshuai/maven)：
