@@ -3,6 +3,11 @@
 
 从`2.1.0`开始，不再整体依赖，已经拆分为几个独立的module进行单独依赖，这样做的目的也是为了遵循jfinal的特性，防止项目依赖过于臃肿。
 
+# 名称由来
+个人网站`http://wincn.net + jfinal = wfinal`!
+
+非常感谢jfinal给我们带来编码的各种快感，本框架的宗旨是`发扬JFinal精神，延续JFinal精神`！
+
 # 使用方法
 首先在pom文件中添加[仓库信息](https://github.com/gefangshuai/maven)：
 ```xml
