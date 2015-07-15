@@ -26,7 +26,7 @@
 <dependency>
     <groupId>io.github.gefangshuai.wfinal</groupId>
     <artifactId>wfinal-base</artifactId>
-    <version>2.1.1</version>
+    <version>${wfinal.version}</version>
 </dependency>
 ```
 ## 2. MenuMapperPlugin依赖
@@ -35,7 +35,7 @@
 <dependency>
     <groupId>io.github.gefangshuai.wfinal</groupId>
     <artifactId>wfinal-plugin-menumapper</artifactId>
-    <version>2.1.1</version>
+    <version>${wfinal.version}</version>
 </dependency>
 ```
 ## 3. 开启WModel功能（已依赖`wfinal-base`，不需要再单独依赖！）
@@ -43,7 +43,7 @@
 <dependency>
     <groupId>io.github.gefangshuai.wfinal</groupId>
     <artifactId>wfinal-model</artifactId>
-    <version>2.1.1</version>
+    <version>${wfinal.version}</version>
 </dependency>
 ```
 
@@ -52,6 +52,6 @@
 <dependency>
     <groupId>io.github.gefangshuai.wfinal</groupId>
     <artifactId>wfinal-flash</artifactId>
-    <version>2.1.1</version>
+    <version>${wfinal.version}</version>
 </dependency>
 ```
