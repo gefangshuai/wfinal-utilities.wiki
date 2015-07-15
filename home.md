@@ -6,7 +6,13 @@
 # 名称由来
 个人网站`http://wincn.net + jfinal = wfinal`!
 
-非常感谢jfinal给我们带来编码的各种快感，本框架的宗旨是`发扬JFinal精神，延续JFinal精神`！
+非常感谢jfinal给我们带来编码的各种快感，本框架的宗旨是
+> **发扬JFinal精神，延续JFinal精神!**
+
+# 更新说明
+### 2.1.2 update
+- 扩展FlashMessageUtils方法，将redirect功能继承到FlashMessageUtils中。
+虽然这个改进看似简单，却能将原来的两行代码缩少为一行！（掌声~~ -_-！）
 
 # 使用方法
 首先在pom文件中添加[仓库信息](https://github.com/gefangshuai/maven)：
