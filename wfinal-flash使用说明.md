@@ -18,6 +18,14 @@ public static void setSuccessMessage(Controller controller, String message)
 * controller: 当前Controller对象
 * message: 消息内容
 
+##### 发送成功消息，页面对应接收参数：`flash_success`，带redirect功能
+```java
+public static void redirectSuccessMessage(Controller controller, String url, String message)
+```
+* controller: 当前Controller对象
+* message: 消息内容
+
+
 ##### 发送成功消息，页面对应接收参数：`flash_info`
 ```java
 public static void setInfoMessage(Controller controller, String message)
