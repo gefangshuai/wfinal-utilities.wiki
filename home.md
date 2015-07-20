@@ -3,6 +3,12 @@
 
 从`2.1.0`开始，不再整体依赖，已经拆分为几个独立的module进行单独依赖，这样做的目的也是为了遵循jfinal的特性，防止项目依赖过于臃肿。
 
+**有任何疑问请在[issues](https://github.com/gefangshuai/wfinal-utilities/issues)中留言！**
+
+测试项目：
+[https://github.com/gefangshuai/baseFinal-noshiro](https://github.com/gefangshuai/baseFinal-noshiro);
+
+
 # 名称由来
 个人网站`http://wincn.net + jfinal = wfinal`!
 
@@ -42,7 +48,7 @@ mvn clean compile install
 ```xml
 <dependency>
     <groupId>io.github.gefangshuai.wfinal</groupId>
-    <artifactId>wfinal-plugin-menumapper</artifactId>
+    <artifactId>wfinal-menumapper</artifactId>
     <version>${wfinal.version}</version>
 </dependency>
 ```
@@ -63,3 +69,13 @@ mvn clean compile install
     <version>${wfinal.version}</version>
 </dependency>
 ```
+
+# Thanks
+- java: 1.7+
+- [jfinal](http://jfinal.com): 2.0
+- jfinal-ext: 3.1.2
+
+# 开发计划
+Follow on [trello](https://trello.com/c/2w0GnVut/10--)
+
+<strong style="color: red">框架持续更新中，敬请关注^_^!</strong>
