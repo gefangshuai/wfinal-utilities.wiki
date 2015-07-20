@@ -20,16 +20,13 @@ FlashMessageUtils.redirectSuccessMessage(this, "/signin", "退出成功！");
 其他方法可以直接查看源码即可。
 
 # 使用方法
-首先在pom文件中添加[仓库信息](https://github.com/gefangshuai/maven)：
-```xml
-<repositories>
-    <repository>
-        <id>haoch-maven-snapshot-repository</id>
-        <name>haoch-maven-snapshot-repository</name>
-        <url>https://raw.github.com/gefangshuai/maven/master/</url>
-    </repository>
-</repositories>
+首先[点击这里](https://github.com/gefangshuai/wfinal-utilities/archive/master.zip)下载最新代码
+
+然后将其解压，然后运行maven安装命令
+```bash
+mvn clean compile install
 ```
+将扩展安装到mavne本地仓库
 # 依赖介绍
 ## 1. jfinal基础依赖
 只包含jfinal框架所需的基础libs
