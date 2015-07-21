@@ -78,5 +78,18 @@ public void checkLogin() {
 }
 ```
 
-##开启登录权限：
+## 开启登录权限：
 如果某个或某些请求需要登录后才能操作，则通过注解`@LoginRequired`即可使其生效，`@LoginRequired`注解支持类级别及方法级别。
+
+## 视图变量使用
+`SecurityPlugin`插件有两个构造方法
+- public SecurityPlugin(String loginUrl, boolean backToLoginPage): 
+  - loginUrl： 登录地址
+  - backToLoginPage：登录失败是否跳转回登陆页面
+- public SecurityPlugin(String loginUrl, boolean backToLoginPage, String subjectKey)
+  - loginUrl： 登录地址
+  - backToLoginPage：登录失败是否跳转回登陆页面
+  - subjectKey：登录信息则session中存储的key。
+上面的`subjectKey`是关键，如果用第一个构造方法，也就是不传subjectKey，系统默认key为`SecurityConst.SECURITY_SESSION_SUBJECT_KEY`的值，也就是`security_session_subject_key`。
+
+前台只需要通过el表达式`${subjectKey}`即可获取整个信息，通过`${subjectKey.get()}`获取登录时自己存入的“T”对象信息
