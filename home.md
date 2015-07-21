@@ -82,6 +82,7 @@ Follow on [trello](https://trello.com/c/2w0GnVut/10--)
 Table table = TableMapping.me().getTable(getClass());
 ```
 * 其他已知bug修复
+
 ### 2.1.2 update
 ##### 扩展FlashMessageUtils方法，将redirect功能继承到FlashMessageUtils中。
 
