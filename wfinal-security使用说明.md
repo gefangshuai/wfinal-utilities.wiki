@@ -22,6 +22,7 @@ wfinal-security 是一套基于jfinal轻量的安全框架，实现的基本功�
 安全认证类。这个验证的调用都是来自这个类，此类中封装了校验的规则。
 
 # 使用方法
+## 框架集成
 首先集成到jfinal中：
 ```java
 // 插件集成
@@ -32,3 +33,50 @@ me.add(new SecurityPlugin("/signin", true, "subject"));
 // 全局拦截器集成
 me.add(new SecurityInterceptor());
 ```
+
+## 登录验证
+登录验证的主动权完全交由框架使用者，本框架仅需要来处理校验结果，校验方式如下：
+在Controller的检查登录对应的Action方法中，调用`SecurityKit.login()`完成校验：
+```java
+boolean isLogin = SecurityKit.login(new LoginValidateProxy() {
+    @Override
+    public Subject loginCheck() {
+        if (HashKit.md5(password).equals(dbUser.getStr("password"))) {
+            return new Subject(dbUser, true);
+        }
+        return null;
+    }
+}, getSession());
+```
+如果校验成功，则自行构造`Subject`对象返回，如果失败，不需处理。
+然后拿到`isLogin`变量，如果为`true`，则代表登录成功，如果为`false`，则代表登录失败。剩下的开发者自行处理即可！
+完整示例代码如下：
+```java
+/**
+ * 用户登录检查
+ */
+public void checkLogin() {
+    final String username = getPara("username");
+    final String password = getPara("password");
+    final User dbUser = User.dao.findByUsername(username);
+
+    boolean isLogin = SecurityKit.login(new LoginValidateProxy() {
+        @Override
+        public Subject loginCheck() {
+            if (HashKit.md5(password).equals(dbUser.getStr("password"))) {
+                return new Subject(dbUser, true);
+            }
+            return null;
+        }
+    }, getSession());
+
+    if (isLogin) {
+        FlashMessageUtils.redirectSuccessMessage(this, "/", "登录成功，欢迎访问！");
+    }else{
+        FlashMessageUtils.redirectErrorMessage(this, "/signin", "登录失败，请重新登录！");
+    }
+}
+```
+
+##开启登录权限：
+如果某个或某些请求需要登录后才能操作，则通过注解`@LoginRequired`即可使其生效，`@LoginRequired`注解支持类级别及方法级别。
