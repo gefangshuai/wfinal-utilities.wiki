@@ -12,7 +12,7 @@ public void configPlugin(Plugins me) {
     me.add(menuMapperPlugin);
 }
 ```
-继续在config中添加拦截器
+~~继续在config中添加拦截器~~ **从`2.1.4`开始已经不需要在人工配置这个拦截器，程序自动加载**
 ```java
 @Override
 public void configInterceptor(Interceptors me) {
