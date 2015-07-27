@@ -86,7 +86,7 @@ public void checkLogin() {
     }
 }
 ```
->> **小技巧:** 如果要设置登陆成功后跳转回被拦截的请求地址，可以先通过封装好的工具类`SecurityKit.getUrlBeforeLogin(getSession())`拿到这个url，然后再redirect回去。整个过程可以这样实现：
+> **小技巧:** 如果要设置登陆成功后跳转回被拦截的请求地址，可以先通过封装好的工具类`SecurityKit.getUrlBeforeLogin(getSession())`拿到这个url，然后再redirect回去。整个过程可以这样实现：
 ```java
 if (isLogin) {
     FlashMessageUtils.redirectSuccessMessage(this, SecurityKit.getUrlBeforeLogin(getSession()), "登录成功，欢迎访问！");
