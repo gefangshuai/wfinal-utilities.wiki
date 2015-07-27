@@ -4,8 +4,6 @@ wfinal-security 是一套基于jfinal轻量的安全框架，实现的基本功�
   - 登录成功返回到之前访问的界面(未实现)
   - 记住密码(未实现)
   - 特定请求登录权限的验证 
-- 角色对应功能访问控制管理(未实现)
-- 更细粒度的权限验证(未实现)
 
 # 基本原理
 通过构造`SecurityPlugin`及`SecurityInterceptor`，将框架集成到app中。
@@ -21,17 +19,28 @@ wfinal-security 是一套基于jfinal轻量的安全框架，实现的基本功�
 ## `SecurityKit`
 安全认证类。这个验证的调用都是来自这个类，此类中封装了校验的规则。
 
+# 相关注解及说明
+## `@LoginRequired`
+登录验证标识
+
+## `@LoginClear`
+清除登录验证标识（将请求加入例外）
+
 # 使用方法
 ## 框架集成
 首先集成到jfinal中：
 ```java
 // 插件集成
-MenuMapperPlugin menuMapperPlugin = new MenuMapperPlugin("headerMenu");
-me.add(menuMapperPlugin);
-me.add(new SecurityPlugin("/signin", true, "subject"));
+SecurityPlugin securityPlugin = new SecurityPlugin();
+securityPlugin.setBackToLoginPage(true); // 设置验证失败是否跳转到登录界面
+securityPlugin.setLoginUrl("/signin");  // 登录地址
+securityPlugin.setSubjectKey("subject"); // 登录信息存入session的key
+// 设置全局的url拦截规则
+SecurityRule securityRule = new SecurityRule();
+securityRule.setLogin(new String[]{"/user", "/book"}); // 只要是/user开头或/book开头的连接都拦截
+securityPlugin.setSecurityRule(securityRule);
 
-// 全局拦截器集成
-me.add(new SecurityInterceptor());
+me.add(securityPlugin); // 加入到插件列表中
 ```
 
 ## 登录验证
@@ -77,9 +86,24 @@ public void checkLogin() {
     }
 }
 ```
+>> **小技巧:** 如果要设置登陆成功后跳转回被拦截的请求地址，可以先通过封装好的工具类`SecurityKit.getUrlBeforeLogin(getSession())`拿到这个url，然后再redirect回去。整个过程可以这样实现：
+```java
+if (isLogin) {
+    FlashMessageUtils.redirectSuccessMessage(this, SecurityKit.getUrlBeforeLogin(getSession()), "登录成功，欢迎访问！");
+}else{
+    FlashMessageUtils.redirectErrorMessage(this, "/signin", "登录失败，请重新登录！");
+}
+```
 
 ## 开启登录权限：
-如果某个或某些请求需要登录后才能操作，则通过注解`@LoginRequired`即可使其生效，`@LoginRequired`注解支持类级别及方法级别。
+- 如果某个或某些请求需要登录后才能操作，则通过注解`@LoginRequired`即可使其生效，`@LoginRequired`注解支持类级别及方法级别。
+
+- 如果要将特定前缀的请求加入过滤中，可以在插件中设置`SecurityRule`，设置方法可以参考前面的[框架集成](#框架集成)。
+
+以上两种方式是并行的，任意一种方式都会使拦截生效，所以在使用过程中可以择优选择其中一种或者两种结合使用
+
+## 清除验证权限
+如果要将某个特例的action请求不进行拦截，可以用`@LoginClear`注解，这样类上面的`@LoginRequired`注解或者全局的`SecurityRule`访问此action时都不会生效。
 
 ## 视图变量使用
 `SecurityPlugin`插件有两个构造方法
