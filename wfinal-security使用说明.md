@@ -32,12 +32,14 @@ wfinal-security 是一套基于jfinal轻量的安全框架，实现的基本功�
 ```java
 // 插件集成
 SecurityPlugin securityPlugin = new SecurityPlugin();
-securityPlugin.setBackToLoginPage(true); // 设置验证失败是否跳转到登录界面
-securityPlugin.setLoginUrl("/signin");  // 登录地址
-securityPlugin.setSubjectKey("subject"); // 登录信息存入session的key
-// 设置全局的url拦截规则
 SecurityRule securityRule = new SecurityRule();
-securityRule.setLogin(new String[]{"/user", "/book"}); // 只要是/user开头或/book开头的连接都拦截
+
+SecurityRule.setBackToLoginPage(true); // 设置验证失败是否跳转到登录界面
+SecurityRule.setLoginUrl("/signin");  // 登录地址
+SecurityRule.setSubjectKey("subject"); // 登录信息存入session的key
+// 设置全局的url拦截规则
+
+securityRule.setFilterUrls(new String[]{"/user", "/book"}); // 只要是/user开头或/book开头的连接都拦截
 securityPlugin.setSecurityRule(securityRule);
 
 me.add(securityPlugin); // 加入到插件列表中
