@@ -57,7 +57,7 @@ boolean isLogin = SecurityKit.login(new LoginValidateProxy() {
         }
         return null;
     }
-}, getSession());
+}, this);
 ```
 如果校验成功，则自行构造`Subject`对象返回，如果失败，不需处理。
 然后拿到`isLogin`变量，如果为`true`，则代表登录成功，如果为`false`，则代表登录失败。剩下的开发者自行处理即可！
@@ -79,7 +79,7 @@ public void checkLogin() {
             }
             return null;
         }
-    }, getSession());
+    }, this);
 
     if (isLogin) {
         FlashMessageUtils.redirectSuccessMessage(this, "/", "登录成功，欢迎访问！");
@@ -88,10 +88,10 @@ public void checkLogin() {
     }
 }
 ```
-> **小技巧:** 如果要设置登陆成功后跳转回被拦截的请求地址，可以先通过封装好的工具类`SecurityKit.getUrlBeforeLogin(getSession())`拿到这个url，然后再redirect回去。整个过程可以这样实现：
+> **小技巧:** 如果要设置登陆成功后跳转回被拦截的请求地址，可以先通过封装好的工具类`SecurityKit.getUrlBeforeLogin(controller)`拿到这个url，然后再redirect回去。整个过程可以这样实现：
 ```java
 if (isLogin) {
-    FlashMessageUtils.redirectSuccessMessage(this, SecurityKit.getUrlBeforeLogin(getSession()), "登录成功，欢迎访问！");
+    FlashMessageUtils.redirectSuccessMessage(this, SecurityKit.getUrlBeforeLogin(this), "登录成功，欢迎访问！");
 }else{
     FlashMessageUtils.redirectErrorMessage(this, "/signin", "登录失败，请重新登录！");
 }
@@ -107,15 +107,17 @@ if (isLogin) {
 ## 清除验证权限
 如果要将某个特例的action请求不进行拦截，可以用`@LoginClear`注解，这样类上面的`@LoginRequired`注解或者全局的`SecurityRule`访问此action时都不会生效。
 
-## 视图变量使用
-`SecurityPlugin`插件有两个构造方法
-- public SecurityPlugin(String loginUrl, boolean backToLoginPage): 
-  - loginUrl： 登录地址
-  - backToLoginPage：登录失败是否跳转回登陆页面
-- public SecurityPlugin(String loginUrl, boolean backToLoginPage, String subjectKey)
-  - loginUrl： 登录地址
-  - backToLoginPage：登录失败是否跳转回登陆页面
-  - subjectKey：登录信息则session中存储的key。
-上面的`subjectKey`是关键，如果用第一个构造方法，也就是不传subjectKey，系统默认key为`SecurityConst.SECURITY_SESSION_SUBJECT_KEY`的值，也就是`security_session_subject_key`。
+## `SecurityRule`属性说明
+`SecurityRule` 定义了整个框架的自定义信息，属性如下：
 
-前台只需要通过el表达式`${subjectKey}`即可获取整个信息，通过`${subjectKey.get()}`获取登录时自己存入的“T”对象信息
+- String[] filterUrls;    // 要过滤的url
+- String loginUrl;    // 登录url
+- boolean backToLoginPage = false;    // 登录失败是否跳转回登陆页面
+- String subjectKey = SecurityConst.SECURITY_SESSION_SUBJECT_KEY;     // 前台获取登录信息的key，默认`SecurityConst.SECURITY_SESSION_SUBJECT_KEY`
+
+上面的`subjectKey`是关键，系统默认key为`SecurityConst.SECURITY_SESSION_SUBJECT_KEY`的值，也就是`security_session_subject_key`。
+
+前台只需要通过el表达式`${subjectKey}`即可获取整个信息，通过`${subjectKey.get()}`获取登录时自己存入的“T”对象信息，如默认：
+```jsp
+当前登录用户为：<a href="#">${security_session_subject_key.get().username}</a>
+```
