@@ -41,6 +41,7 @@ SecurityRule.setSubjectKey("subject"); // 登录信息存入session的key
 
 securityRule.setFilterUrls(new String[]{"/user", "/book"}); // 只要是/user开头或/book开头的连接都拦截
 securityPlugin.setSecurityRule(securityRule);
+securityRule.setUseAccessActionFilter(true); // 定义了是否开启AccessFilter过滤，@since V2.1.5
 
 me.add(securityPlugin); // 加入到插件列表中
 ```
@@ -97,15 +98,42 @@ if (isLogin) {
 }
 ```
 
-## 开启登录权限：
+### 开启登录权限：
 - 如果某个或某些请求需要登录后才能操作，则通过注解`@LoginRequired`即可使其生效，`@LoginRequired`注解支持类级别及方法级别。
 
 - 如果要将特定前缀的请求加入过滤中，可以在插件中设置`SecurityRule`，设置方法可以参考前面的[框架集成](#框架集成)。
 
 以上两种方式是并行的，任意一种方式都会使拦截生效，所以在使用过程中可以择优选择其中一种或者两种结合使用
 
-## 清除验证权限
+### 清除登录验证权限
 如果要将某个特例的action请求不进行拦截，可以用`@LoginClear`注解，这样类上面的`@LoginRequired`注解或者全局的`SecurityRule`访问此action时都不会生效。
+
+## `AccessFilter`功能说明
+`AccessFilter`定义了具体某些请求的验证规则，**此功能结合登录`SecurityKit.login()`使用**，即：只有登录后的`Subject`才具有权限，如果没有登录，则统一返回403错误。
+
+### 使用方法
+在判断用户登陆成功后，构造`Subject`时，将允许的请求前缀，传入：
+
+```java
+ boolean isLogin = SecurityKit.login(new LoginValidateProxy() {
+    @Override
+    public Subject loginCheck() {
+        if (HashKit.md5(password).equals(dbUser.getStr("password"))) {
+            return new Subject(dbUser, true, new String[]{"/book"});
+        }
+    }
+}, this);
+```
+如上，同时将`/book`打头的所有请求都授权给当前subject。这个时候如下请求都是允许的：
+- /book/1
+- /book/edit/1
+- /book/delete/1
+- 等等以'/book'打头的请求
+
+下面请求是会跳转到403页面的：
+- /user/1
+- /student
+- 等等不以'/book'打头的请求
 
 ## `SecurityRule`属性说明
 `SecurityRule` 定义了整个框架的自定义信息，属性如下：
@@ -113,6 +141,7 @@ if (isLogin) {
 - String[] filterUrls;    // 要过滤的url
 - String loginUrl;    // 登录url
 - boolean backToLoginPage = false;    // 登录失败是否跳转回登陆页面
+- boolean useAccessActionFilter = false;  // 是否启用AccessFilter功能验证
 - String subjectKey = SecurityConst.SECURITY_SESSION_SUBJECT_KEY;     // 前台获取登录信息的key，默认`SecurityConst.SECURITY_SESSION_SUBJECT_KEY`
 
 上面的`subjectKey`是关键，系统默认key为`SecurityConst.SECURITY_SESSION_SUBJECT_KEY`的值，也就是`security_session_subject_key`。
