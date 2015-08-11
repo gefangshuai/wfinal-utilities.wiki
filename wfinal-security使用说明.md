@@ -135,6 +135,12 @@ if (isLogin) {
 - /student
 - 等等不以'/book'打头的请求
 
+### 排除特殊请求（`@AccessClear`）
+如果要排除某个(Action级别)或某些(Controller级别)特殊的请求，只需要在controller或者action method上加上`@AccessClear`注解即可。
+
+>注意事项:
+如果在Controller上加了@AccessClear，则此Controller中的action method都不会过滤，如果Controller上没加，但是action method上加了@AccessClear，则只有此action method的请求不会过滤。如果Controller和action method都加了@AccessClear，则遵循controller优先，即：**所有的请求都不过滤**！
+
 ## `SecurityRule`属性说明
 `SecurityRule` 定义了整个框架的自定义信息，属性如下：
 
