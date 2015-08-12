@@ -135,6 +135,13 @@ if (isLogin) {
 - /student
 - 等等不以'/book'打头的请求
 
+### 通过`@AccessRole`判断
+
+`@AccessRole`注解接收一个`String[]`参数，参数里定义了当前请求允许的角色。
+构造Subject时，需要将Subject的roles属性设值，当`subject.roles`包含`@AccessRole.roles`中的任意一个值，即可通过验证。
+
+> 当既定义`Subject.accessAction`又定义了`@AccessRole`时，优先`@AccessRole`判断！
+
 ### 排除特殊请求（`@AccessClear`）
 如果要排除某个(Action级别)或某些(Controller级别)特殊的请求，只需要在controller或者action method上加上`@AccessClear`注解即可。
 
