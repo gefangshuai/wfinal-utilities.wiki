@@ -112,35 +112,38 @@ if (isLogin) {
 `AccessFilter`定义了具体某些请求的验证规则，**此功能结合登录`SecurityKit.login()`使用**，即：只有登录后的`Subject`才具有权限，如果没有登录，则统一返回403错误。
 
 ### 使用方法
-在判断用户登陆成功后，构造`Subject`时，将允许的请求前缀，传入：
+在判断用户登陆成功后，构造`Subject`时，将当前用户得角色或权限传入：
 
 ```java
  boolean isLogin = SecurityKit.login(new LoginValidateProxy() {
     @Override
     public Subject loginCheck() {
         if (HashKit.md5(password).equals(dbUser.getStr("password"))) {
-            return new Subject(dbUser, true, new String[]{"/book"});
+            return new Subject(dbUser, true, new String[]{"admin"});
         }
     }
 }, this);
 ```
-如上，同时将`/book`打头的所有请求都授权给当前subject。这个时候如下请求都是允许的：
-- /book/1
-- /book/edit/1
-- /book/delete/1
-- 等等以'/book'打头的请求
 
-下面请求是会跳转到403页面的：
-- /user/1
-- /student
-- 等等不以'/book'打头的请求
+结合`@AccessPermissions`注解
 
-### 通过`@AccessRole`判断
+如上，同时将`admin`权限授权给当前subject。这个时候请求的Controller或者Method带下面注解是可以正常被请求的(只要包含`admin`)：
+- @AccessPermissions({"admin"})
+- @AccessPermissions({"admin", "expert"})
+- 等任何只要包含`admin`的`@AccessPermissions`
 
-`@AccessRole`注解接收一个`String[]`参数，参数里定义了当前请求允许的角色。
-构造Subject时，需要将Subject的roles属性设值，当`subject.roles`包含`@AccessRole.roles`中的任意一个值，即可通过验证。
+带下面注解的请求是会跳转到403页面的(不包含`admin`)：
+- @AccessPermissions({"user"})
+- @AccessPermissions({"user", "expert"})
+- 等任何只要不包含`admin`的`@AccessPermissions`
 
-> 当既定义`Subject.accessAction`又定义了`@AccessRole`时，优先`@AccessRole`判断！
+### 定义全局的`AccessFilter`
+
+可以直接在项目中定义全局的拦截请求规则，这样如果没有加`@AccessPermissions`，也能起到一个拦截的所用。使用方法就是设置`SecurityRule`中的`accessPermissionMap`属性，将权限或角色标识对应到相应的Controller中，这样访问此Controller中的请求，只要有此标识，就能通过，没有标识就返回403。
+
+```java
+accessPermissionMap.put("admin", new Controller[]{UserController.class, BookController.class})
+```
 
 ### 排除特殊请求（`@AccessClear`）
 如果要排除某个(Action级别)或某些(Controller级别)特殊的请求，只需要在controller或者action method上加上`@AccessClear`注解即可。
@@ -155,6 +158,7 @@ if (isLogin) {
 - String loginUrl;    // 登录url
 - boolean backToLoginPage = false;    // 登录失败是否跳转回登陆页面
 - boolean useAccessActionFilter = false;  // 是否启用AccessFilter功能验证
+- Map<String, Class<? extends Controller>[]> accessPermissionMap;     // 特定权限对应的请求地址前缀，如: <code>accessPermissionMap.put("admin", new Controller[]{new Controller[]{UserController.class, BookController.class})</code>
 - String subjectKey = SecurityConst.SECURITY_SESSION_SUBJECT_KEY;     // 前台获取登录信息的key，默认`SecurityConst.SECURITY_SESSION_SUBJECT_KEY`
 
 上面的`subjectKey`是关键，系统默认key为`SecurityConst.SECURITY_SESSION_SUBJECT_KEY`的值，也就是`security_session_subject_key`。
