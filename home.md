@@ -73,6 +73,25 @@ mvn clean compile install
 Follow on [trello](https://trello.com/c/2w0GnVut/10--)
 
 # 更新说明
+
+### 2.1.7 update
+1. `wfinal-security`中 对 `Subject`加入`homeUrl`属性，用于动态登录后跳转
+2. 修复`JfinalUTKit`的`uploadAndRenameFile(String saveDir, UploadFile uploadFile)`方法bug
+3. 在登录成功，跳转回原来页面的功能中，加入排除功能，排除特殊的url，不进行跳转，比如异步请求造成的退出
+4. 修复登录后跳转机制，改为如果登录前的url为空，则跳转回当前用户的home，而不是原来的整站首页
+
+### 2.1.6 update
+- wfinal-model 插件加入`getEnum()`方法，用来直接获取数据库数值对应的枚举对象
+- wfinal-model 插件中加入`findOne(QueryMap)`通用查询，支持查询一条记录
+- wfinal-model 插件扩展saveOrUpdate支持自动插入createTime和updateTime。 
+- 加入 `EnumKit` 工具类，当数据库存枚举的ordinal时，方便获取枚举值
+- 修复wfinal-security accessFilter bug
+- 扩展wfinal-security 加入`@AccessPermissions`更加灵活控制权限
+- 扩展wfinal-security 加入全局AccessPermissions定义
+
+### 2.1.5 update
+- 扩展 `wfinal-security`功能，加入`AccessFilter`功能，即过滤具体用的是否有权限访问此请求，具体使用方法可以参见[wfinal security使用说明](https://github.com/gefangshuai/wfinal-utilities/wiki/wfinal-security%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E)
+
 ### 2.1.4 update
 - 完成`wfinal-security`所有功能的扩展，具体使用方法可以参见[wfinal security使用说明](https://github.com/gefangshuai/wfinal-utilities/wiki/wfinal-security%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E)
 - 修复没有加`@RequireLogin`注解导致`subjectKey`没有传入到前台的BUG
