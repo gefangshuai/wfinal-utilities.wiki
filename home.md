@@ -74,6 +74,18 @@ Follow on [trello](https://trello.com/c/2w0GnVut/10--)
 
 # 更新说明
 
+### 2.1.8 update
+1. 重磅更新，加入Pjax后台支持，使用方法：
+ - 注入全局PjaxInterceptor拦截器
+ ```java
+ me.add(new PjaxInterceptor());
+ ```
+ - 在需要pjax请求的action加上`@Pjax`注解即可
+
+2. 修改WModel支持多排序功能，只需要在原来的基础上传人多个order对象即可，根据传入的先后进行优先级调整
+
+3. 修复几个已知的bug
+
 ### 2.1.7 update
 1. `wfinal-security`中 对 `Subject`加入`homeUrl`属性，用于动态登录后跳转
 2. 修复`JfinalUTKit`的`uploadAndRenameFile(String saveDir, UploadFile uploadFile)`方法bug
